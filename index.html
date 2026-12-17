@@ -5,38 +5,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b52">
-<title>PAKTHO DISASTER ALERT | Version 2.0</title>
+<title>PAKTHO DISASTER ALERT 3.0</title>
+
+<link rel="stylesheet"
+ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+ integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+ crossorigin="">
+
 <style>
 :root{
-  --navy:#102b52;--blue:#1769aa;--teal:#119b83;
-  --bg:#f3f6fa;--white:#fff;--text:#1c2d42;
-  --muted:#718096;--line:#e3eaf2;
+ --navy:#102b52;--blue:#1769aa;--teal:#087c62;
+ --bg:#f3f6fa;--white:#fff;--text:#1c2d42;
+ --muted:#718096;--line:#e3eaf2;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Tahoma,Arial,sans-serif;
-}
-header{
-  background:linear-gradient(120deg,#102b52,#1769aa);
-  color:white;padding:24px 5%;
-}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102b52,#1769aa);
+ color:white;padding:22px 5%}
 .brand{display:flex;align-items:center;gap:14px}
-.logo{
-  background:white;color:#1769aa;width:50px;height:50px;
-  display:grid;place-items:center;border-radius:13px;font-size:27px;
-}
-.brand h1{margin:0;font-size:22px}
+.logo{background:white;color:#1769aa;width:50px;height:50px;
+ display:grid;place-items:center;border-radius:13px;font-size:27px}
+.brand h1{margin:0;font-size:21px}
 .brand p{margin:5px 0;color:#d7e8f7;font-size:12px}
-.container{max-width:1250px;margin:auto;padding:20px}
+.container{max-width:1300px;margin:auto;padding:20px}
 .hero{margin:8px 0 20px}
-.hero h2{margin:0;font-size:24px}
+.hero h2{margin:0;font-size:23px}
 .muted{color:var(--muted);font-size:13px}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-button{
-  border:0;border-radius:9px;padding:11px 15px;
-  cursor:pointer;font-weight:bold;font-size:13px;
-}
+button{border:0;border-radius:9px;padding:11px 15px;
+ cursor:pointer;font-weight:bold;font-size:13px}
 .navbtn{background:white;color:#38516e;border:1px solid var(--line)}
 .navbtn.active,.primary{background:var(--navy);color:white}
 .secondary{background:#e9eff6;color:#294866}
@@ -44,67 +42,59 @@ button{
 .danger{background:#fff0ef;color:#b42318}
 .page{display:none}
 .page.active{display:block}
-.cards{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:13px;
-}
-.card,.panel{
-  background:white;border:1px solid var(--line);
-  border-radius:13px;padding:18px;margin-bottom:15px;
-}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.card,.panel{background:white;border:1px solid var(--line);
+ border-radius:13px;padding:18px;margin-bottom:15px}
 .card small{color:var(--muted)}
 .card strong{display:block;font-size:30px;margin:9px 0}
-.card .icon{font-size:22px}
-.panel h3{margin-top:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-input,select,textarea{
-  width:100%;padding:11px;border:1px solid #d5dfeb;
-  border-radius:8px;background:white;font-size:14px;
-}
-textarea{min-height:95px;resize:vertical}
-label{display:block;font-size:13px;font-weight:bold;margin:0 0 6px}
+input,select,textarea{width:100%;padding:11px;
+ border:1px solid #d5dfeb;border-radius:8px;background:white;
+ font-size:14px}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
 .field{margin-bottom:13px}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .full{grid-column:1/-1}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:700px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
 th,td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--line)}
 th{background:#f6f8fb;color:#61748b}
-.tag{padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;white-space:nowrap}
+.tag{padding:5px 9px;border-radius:20px;font-size:11px;
+ font-weight:bold;white-space:nowrap}
 .normal,.done{background:#e3f6ed;color:#08775d}
 .watch{background:#fff4d5;color:#946200}
 .urgent{background:#ffe8e6;color:#b42318}
 .new{background:#eaf1ff;color:#2456a5}
-.bar{height:9px;background:#e8edf4;border-radius:20px;overflow:hidden}
-.bar span{display:block;height:100%;background:#1769aa}
-.empty{text-align:center;padding:30px;color:var(--muted)}
+.empty{text-align:center;padding:25px;color:var(--muted)}
 .summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.mapbox{
-  background:linear-gradient(135deg,#e6f1e9,#dceaf6);
-  border:1px dashed #9bbab4;border-radius:12px;padding:35px;
-  text-align:center;
-}
-footer{background:var(--navy);color:#d8e8f6;text-align:center;padding:22px;font-size:12px}
-.notice{background:#fff7df;border:1px solid #f2d78c;padding:12px;border-radius:9px;font-size:12px;margin-bottom:15px}
+.notice{background:#fff7df;border:1px solid #f2d78c;
+ padding:12px;border-radius:9px;font-size:12px;margin-bottom:15px}
+#map{height:520px;width:100%;border-radius:12px;z-index:1}
+.map-help{font-size:12px;color:var(--muted);margin-top:10px}
+.gps-status{font-size:12px;color:#08775d;margin-top:7px}
+footer{background:var(--navy);color:#d8e8f6;text-align:center;
+ padding:22px;font-size:12px}
 @media(max-width:760px){
  .cards{grid-template-columns:repeat(2,1fr)}
  .grid2,.formgrid{grid-template-columns:1fr}
  .full{grid-column:1}
  .container{padding:13px}
- .hero h2{font-size:20px}
+ #map{height:420px}
  .brand h1{font-size:17px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
  <div class="brand">
   <div class="logo">⚠️</div>
   <div>
    <h1>PAKTHO DISASTER ALERT</h1>
    <p>SMART DISASTER MANAGEMENT SYSTEM</p>
-   <p>อำเภอปากท่อ จังหวัดราชบุรี</p>
+   <p>อำเภอปากท่อ จังหวัดราชบุรี · VERSION 3.0</p>
   </div>
  </div>
 </header>
@@ -119,13 +109,13 @@ footer{background:var(--navy);color:#d8e8f6;text-align:center;padding:22px;font-
   <button class="navbtn active" onclick="page('dashboard',this)">📊 ภาพรวม</button>
   <button class="navbtn" onclick="page('report',this)">📝 แจ้งเหตุ</button>
   <button class="navbtn" onclick="page('search',this)">🔎 ค้นหาเหตุ</button>
-  <button class="navbtn" onclick="page('risk',this)">🗺️ พื้นที่เสี่ยง</button>
+  <button class="navbtn" onclick="page('mapPage',this)">🗺️ แผนที่ภัย</button>
   <button class="navbtn" onclick="page('tracking',this)">📋 ติดตามงาน</button>
  </nav>
 
  <div class="notice">
-  ⚠️ เว็บไซต์รุ่นทดลอง ข้อมูลจัดเก็บเฉพาะในเบราว์เซอร์เครื่องนี้
-  ยังไม่ใช่ระบบฐานข้อมูลกลางหรือระบบเตือนภัยฉุกเฉิน
+  ⚠️ ระบบต้นแบบ 3.0 ข้อมูลจัดเก็บในเบราว์เซอร์ของอุปกรณ์นี้
+  ยังไม่ใช่ฐานข้อมูลกลางหรือระบบแจ้งเตือนภัยฉุกเฉิน
  </div>
 
 <!-- DASHBOARD -->
@@ -135,30 +125,20 @@ footer{background:var(--navy);color:#d8e8f6;text-align:center;padding:22px;font-
   <span class="muted" id="today"></span>
  </div>
  <div class="cards">
-  <div class="card"><small>เหตุแจ้งทั้งหมด</small><strong id="total">0</strong><span class="muted">รายการ</span></div>
-  <div class="card"><small>เหตุเร่งด่วน</small><strong id="urgent">0</strong><span class="muted">รายการ</span></div>
-  <div class="card"><small>กำลังดำเนินการ</small><strong id="pending">0</strong><span class="muted">รายการ</span></div>
-  <div class="card"><small>ดำเนินการแล้ว</small><strong id="closed">0</strong><span class="muted">รายการ</span></div>
+  <div class="card"><small>เหตุแจ้งทั้งหมด</small><strong id="total">0</strong><small>รายการ</small></div>
+  <div class="card"><small>เหตุเร่งด่วน</small><strong id="urgent">0</strong><small>รายการ</small></div>
+  <div class="card"><small>กำลังดำเนินการ</small><strong id="pending">0</strong><small>รายการ</small></div>
+  <div class="card"><small>ดำเนินการแล้ว</small><strong id="closed">0</strong><small>รายการ</small></div>
  </div>
-
  <div class="grid2">
-  <div class="panel">
-   <h3>สรุปตามประเภทเหตุ</h3>
-   <div id="typeStats"></div>
-  </div>
-  <div class="panel">
-   <h3>สรุปตามระดับความรุนแรง</h3>
-   <div id="levelStats"></div>
-  </div>
+  <div class="panel"><h3>สรุปตามประเภทเหตุ</h3><div id="typeStats"></div></div>
+  <div class="panel"><h3>สรุปตามความรุนแรง</h3><div id="levelStats"></div></div>
  </div>
-
  <div class="panel">
   <h3>เหตุการณ์ล่าสุด</h3>
   <div class="tablewrap">
-   <table>
-    <thead><tr><th>เลขที่</th><th>ประเภท</th><th>พื้นที่</th><th>ระดับ</th><th>สถานะ</th></tr></thead>
-    <tbody id="recent"></tbody>
-   </table>
+   <table><thead><tr><th>เลขที่</th><th>ประเภท</th><th>พื้นที่</th><th>ระดับ</th><th>สถานะ</th></tr></thead>
+   <tbody id="recent"></tbody></table>
   </div>
   <div id="recentEmpty" class="empty">ยังไม่มีข้อมูลแจ้งเหตุ</div>
  </div>
@@ -168,19 +148,13 @@ footer{background:var(--navy);color:#d8e8f6;text-align:center;padding:22px;font-
 <section id="report" class="page">
  <div class="panel">
   <h3>📝 แบบฟอร์มรับแจ้งเหตุภัยพิบัติ</h3>
-  <p class="muted">บันทึกเหตุการณ์จากพื้นที่</p>
+  <p class="muted">กรอกข้อมูลเหตุการณ์และระบุตำแหน่ง GPS</p>
   <form id="incidentForm">
    <div class="formgrid">
-    <div class="field">
-     <label>ชื่อผู้แจ้ง</label>
-     <input id="reporter" placeholder="ชื่อหรือหน่วยงาน">
-    </div>
-    <div class="field">
-     <label>เบอร์ติดต่อ</label>
-     <input id="phone" type="tel" placeholder="เบอร์ติดต่อ">
-    </div>
-    <div class="field">
-     <label>ตำบล *</label>
+    <div class="field"><label>ชื่อผู้แจ้ง</label><input id="reporter" placeholder="ชื่อหรือหน่วยงาน"></div>
+    <div class="field"><label>เบอร์ติดต่อ</label><input id="phone" type="tel" placeholder="เบอร์ติดต่อ"></div>
+
+    <div class="field"><label>ตำบล *</label>
      <select id="tambon" required>
       <option value="">เลือกตำบล</option>
       <option>ปากท่อ</option><option>ทุ่งหลวง</option>
@@ -191,40 +165,43 @@ footer{background:var(--navy);color:#d8e8f6;text-align:center;padding:22px;font-
       <option>วันดาว</option><option>ห้วยยางโทน</option>
      </select>
     </div>
-    <div class="field">
-     <label>หมู่ที่</label>
-     <input id="village" placeholder="เช่น 2">
-    </div>
-    <div class="field">
-     <label>ประเภทเหตุการณ์</label>
+    <div class="field"><label>หมู่ที่</label><input id="village" placeholder="เช่น 2"></div>
+
+    <div class="field"><label>ประเภทเหตุการณ์</label>
      <select id="type">
       <option>น้ำท่วม</option><option>ถนนชำรุด</option>
       <option>ต้นไม้ล้ม</option><option>ดินสไลด์</option>
       <option>อัคคีภัย</option><option>ภัยอื่น ๆ</option>
      </select>
     </div>
-    <div class="field">
-     <label>ระดับความรุนแรงเบื้องต้น</label>
-     <select id="level">
-      <option>ปกติ</option><option>เฝ้าระวัง</option><option>เร่งด่วน</option>
-     </select>
+    <div class="field"><label>ระดับความรุนแรงเบื้องต้น</label>
+     <select id="level"><option>ปกติ</option><option>เฝ้าระวัง</option><option>เร่งด่วน</option></select>
     </div>
-    <div class="field">
-     <label>จำนวนครัวเรือนที่ได้รับผลกระทบ</label>
+    <div class="field"><label>จำนวนครัวเรือนที่ได้รับผลกระทบ</label>
      <input id="households" type="number" min="0" placeholder="จำนวน">
     </div>
-    <div class="field">
-     <label>หน่วยงานที่ต้องประสาน</label>
+    <div class="field"><label>หน่วยงานที่ต้องประสาน</label>
      <input id="agency" placeholder="เช่น อบต. หรือเทศบาล">
     </div>
+
+    <div class="field"><label>ละติจูด (Latitude)</label><input id="lat" type="number" step="any" placeholder="GPS latitude"></div>
+    <div class="field"><label>ลองจิจูด (Longitude)</label><input id="lng" type="number" step="any" placeholder="GPS longitude"></div>
+
     <div class="field full">
-     <label>รายละเอียดเหตุการณ์</label>
+     <div class="actions">
+      <button class="secondary" type="button" onclick="getGPS()">📍 ใช้ตำแหน่ง GPS ปัจจุบัน</button>
+      <button class="secondary" type="button" onclick="clearGPS()">ล้างพิกัด</button>
+     </div>
+     <div id="gpsStatus" class="gps-status">ยังไม่ได้ระบุตำแหน่ง</div>
+    </div>
+
+    <div class="field full"><label>รายละเอียดเหตุการณ์</label>
      <textarea id="detail" placeholder="รายละเอียดสถานการณ์ ความเสียหาย และความช่วยเหลือที่ต้องการ"></textarea>
     </div>
    </div>
    <div class="actions">
     <button class="primary" type="submit">บันทึกเหตุการณ์</button>
-    <button class="secondary" type="reset">ล้างข้อมูล</button>
+    <button class="secondary" type="reset" onclick="clearGPS()">ล้างข้อมูล</button>
    </div>
   </form>
  </div>
@@ -235,12 +212,8 @@ footer{background:var(--navy);color:#d8e8f6;text-align:center;padding:22px;font-
  <div class="panel">
   <h3>🔎 ค้นหาและกรองข้อมูลเหตุการณ์</h3>
   <div class="formgrid">
-   <div class="field">
-    <label>ค้นหาคำสำคัญ</label>
-    <input id="keyword" placeholder="เลขที่ พื้นที่ รายละเอียด..." oninput="renderSearch()">
-   </div>
-   <div class="field">
-    <label>ตำบล</label>
+   <div class="field"><label>ค้นหาคำสำคัญ</label><input id="keyword" placeholder="เลขที่ พื้นที่ รายละเอียด..." oninput="renderSearch()"></div>
+   <div class="field"><label>ตำบล</label>
     <select id="filterTambon" onchange="renderSearch()">
      <option value="">ทุกตำบล</option>
      <option>ปากท่อ</option><option>ทุ่งหลวง</option><option>วังมะนาว</option>
@@ -249,20 +222,18 @@ footer{background:var(--navy);color:#d8e8f6;text-align:center;padding:22px;font-
      <option>ยางหัก</option><option>วันดาว</option><option>ห้วยยางโทน</option>
     </select>
    </div>
-   <div class="field">
-    <label>ประเภทเหตุ</label>
+   <div class="field"><label>ประเภทเหตุ</label>
     <select id="filterType" onchange="renderSearch()">
      <option value="">ทุกประเภท</option>
      <option>น้ำท่วม</option><option>ถนนชำรุด</option><option>ต้นไม้ล้ม</option>
      <option>ดินสไลด์</option><option>อัคคีภัย</option><option>ภัยอื่น ๆ</option>
     </select>
    </div>
-   <div class="field">
-    <label>สถานะ</label>
+   <div class="field"><label>สถานะ</label>
     <select id="filterStatus" onchange="renderSearch()">
-     <option value="">ทุกสถานะ</option>
-     <option>รับแจ้งใหม่</option><option>กำลังตรวจสอบ</option>
-     <option>ประสานหน่วยงาน</option><option>ดำเนินการแล้ว</option>
+     <option value="">ทุกสถานะ</option><option>รับแจ้งใหม่</option>
+     <option>กำลังตรวจสอบ</option><option>ประสานหน่วยงาน</option>
+     <option>ดำเนินการแล้ว</option>
     </select>
    </div>
   </div>
@@ -274,31 +245,33 @@ footer{background:var(--navy);color:#d8e8f6;text-align:center;padding:22px;font-
  <div class="panel">
   <div class="summary"><h3>ผลการค้นหา</h3><span id="resultCount" class="muted"></span></div>
   <div class="tablewrap">
-   <table>
-    <thead><tr><th>เลขที่</th><th>วันเวลา</th><th>พื้นที่</th><th>ประเภท</th><th>ระดับ</th><th>สถานะ</th></tr></thead>
-    <tbody id="searchRows"></tbody>
-   </table>
+   <table><thead><tr><th>เลขที่</th><th>วันเวลา</th><th>พื้นที่</th><th>ประเภท</th><th>ระดับ</th><th>สถานะ</th></tr></thead>
+   <tbody id="searchRows"></tbody></table>
   </div>
   <div id="searchEmpty" class="empty">ไม่พบข้อมูล</div>
  </div>
 </section>
 
-<!-- RISK -->
-<section id="risk" class="page">
+<!-- MAP -->
+<section id="mapPage" class="page">
  <div class="panel">
-  <h3>🗺️ ฐานข้อมูลพื้นที่เสี่ยงภัย</h3>
-  <div class="mapbox">
-   <div style="font-size:40px">🗺️</div>
-   <h3>แผนที่ความเสี่ยงอำเภอปากท่อ</h3>
-   <p class="muted">เตรียมเชื่อม Google My Maps ในขั้นตอนถัดไป</p>
+  <div class="summary">
+   <div><h3>🗺️ แผนที่แสดงจุดเกิดเหตุ</h3>
+   <p class="muted">แสดงเฉพาะเหตุการณ์ที่มีพิกัด GPS บันทึกไว้</p></div>
+   <button class="secondary" onclick="refreshMap()">↻ ปรับปรุงแผนที่</button>
   </div>
-  <p class="muted">ข้อมูลพื้นที่เสี่ยงต้องผ่านการสำรวจและตรวจสอบพิกัดจริงก่อนเผยแพร่</p>
+  <div id="map"></div>
+  <p class="map-help">คลิกหมุดบนแผนที่เพื่อดูเลขที่แจ้งเหตุ ประเภทเหตุ พื้นที่ และสถานะ</p>
+  <p class="map-help" id="mapCount">กำลังเตรียมแผนที่...</p>
  </div>
  <div class="panel">
-  <h3>หมวดหมู่พื้นที่เสี่ยง</h3>
-  <p>🌊 จุดเสี่ยงน้ำท่วม</p><p>🚧 ถนนและสะพานชำรุด</p>
-  <p>🌳 จุดเสี่ยงต้นไม้ล้ม</p><p>⛰️ พื้นที่ดินสไลด์</p>
-  <p>🏠 จุดอพยพและจุดช่วยเหลือ</p>
+  <h3>วิธีเพิ่มจุดเกิดเหตุบนแผนที่</h3>
+  <ol class="muted">
+   <li>เข้าเมนูแจ้งเหตุ</li>
+   <li>กดปุ่มใช้ตำแหน่ง GPS ปัจจุบัน ณ จุดเกิดเหตุ</li>
+   <li>บันทึกเหตุการณ์</li>
+   <li>กลับมาที่แผนที่ภัยเพื่อดูหมุดตำแหน่ง</li>
+  </ol>
  </div>
 </section>
 
@@ -306,36 +279,43 @@ footer{background:var(--navy);color:#d8e8f6;text-align:center;padding:22px;font-
 <section id="tracking" class="page">
  <div class="panel">
   <h3>📋 ติดตามและจัดการสถานะ</h3>
-  <p class="muted">สามารถเปลี่ยนสถานะของเหตุการณ์แต่ละรายการได้</p>
+  <p class="muted">เปลี่ยนสถานะของเหตุการณ์แต่ละรายการได้</p>
   <div class="tablewrap">
-   <table>
-    <thead><tr><th>เลขที่</th><th>พื้นที่</th><th>ประเภท</th><th>ระดับ</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
-    <tbody id="trackingRows"></tbody>
-   </table>
+   <table><thead><tr><th>เลขที่</th><th>พื้นที่</th><th>ประเภท</th><th>ระดับ</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
+   <tbody id="trackingRows"></tbody></table>
   </div>
   <div id="trackingEmpty" class="empty">ยังไม่มีรายการให้ติดตาม</div>
  </div>
 </section>
-
 </div>
 
 <footer>
  ที่ว่าการอำเภอปากท่อ จังหวัดราชบุรี<br>
- PAKTHO DISASTER ALERT · VERSION 2.0 · GECC 2570
+ PAKTHO DISASTER ALERT · VERSION 3.0 · GECC 2570
 </footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+ integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+ crossorigin=""></script>
 
 <script>
 const KEY="paktho_disaster_v2";
 let incidents=[];
-try{incidents=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(incidents))incidents=[]}catch(e){incidents=[]}
+let map=null;
+let markerLayer=null;
+
+try{
+ incidents=JSON.parse(localStorage.getItem(KEY)||"[]");
+ if(!Array.isArray(incidents))incidents=[];
+}catch(e){incidents=[];}
 
 function save(){
- try{localStorage.setItem(KEY,JSON.stringify(incidents))}
- catch(e){alert("ไม่สามารถบันทึกข้อมูลในเบราว์เซอร์ได้")}
+ try{localStorage.setItem(KEY,JSON.stringify(incidents));}
+ catch(e){alert("ไม่สามารถบันทึกข้อมูลในเบราว์เซอร์ได้");}
 }
 function esc(v){
  return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  })[c]);
 }
 function page(id,btn){
@@ -344,6 +324,9 @@ function page(id,btn){
  document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));
  if(btn)btn.classList.add("active");
  render();
+ if(id==="mapPage"){
+  setTimeout(()=>{initMap();if(map)map.invalidateSize();},150);
+ }
 }
 function tagClass(x){
  if(x==="เร่งด่วน")return"urgent";
@@ -355,34 +338,39 @@ function statusClass(x){
  if(x==="รับแจ้งใหม่")return"new";
  return"watch";
 }
-function loc(x){return "หมู่ "+(x.village||"-")+" ตำบล"+x.tambon}
+function loc(x){return "หมู่ "+(x.village||"-")+" ตำบล"+(x.tambon||"-");}
+
 function render(){
  document.getElementById("total").textContent=incidents.length;
  document.getElementById("urgent").textContent=incidents.filter(x=>x.level==="เร่งด่วน").length;
  document.getElementById("pending").textContent=incidents.filter(x=>x.status!=="ดำเนินการแล้ว").length;
  document.getElementById("closed").textContent=incidents.filter(x=>x.status==="ดำเนินการแล้ว").length;
  document.getElementById("today").textContent=new Date().toLocaleDateString("th-TH",{dateStyle:"full"});
+
  document.getElementById("recent").innerHTML=incidents.slice(0,8).map(x=>`
  <tr><td>${esc(x.id)}</td><td>${esc(x.type)}</td><td>${esc(loc(x))}</td>
  <td><span class="tag ${tagClass(x.level)}">${esc(x.level)}</span></td>
  <td><span class="tag ${statusClass(x.status)}">${esc(x.status)}</span></td></tr>`).join("");
  document.getElementById("recentEmpty").style.display=incidents.length?"none":"block";
- stats();
- renderSearch();
- renderTracking();
+ stats();renderSearch();renderTracking();
+ if(map)drawMarkers();
 }
 function stats(){
  const types=["น้ำท่วม","ถนนชำรุด","ต้นไม้ล้ม","ดินสไลด์","อัคคีภัย","ภัยอื่น ๆ"];
  document.getElementById("typeStats").innerHTML=types.map(t=>{
   let n=incidents.filter(x=>x.type===t).length;
   let pct=incidents.length?n/incidents.length*100:0;
-  return `<p style="font-size:13px">${t} <b style="float:right">${n}</b></p><div class="bar"><span style="width:${pct}%"></span></div>`;
+  return `<p style="font-size:13px">${t}<b style="float:right">${n}</b></p>
+  <div style="height:9px;background:#e8edf4;border-radius:20px;overflow:hidden">
+  <span style="display:block;height:100%;width:${pct}%;background:#1769aa"></span></div>`;
  }).join("");
  const levels=["ปกติ","เฝ้าระวัง","เร่งด่วน"];
  document.getElementById("levelStats").innerHTML=levels.map(t=>{
   let n=incidents.filter(x=>x.level===t).length;
   let pct=incidents.length?n/incidents.length*100:0;
-  return `<p style="font-size:13px">${t} <b style="float:right">${n}</b></p><div class="bar"><span style="width:${pct}%"></span></div>`;
+  return `<p style="font-size:13px">${t}<b style="float:right">${n}</b></p>
+  <div style="height:9px;background:#e8edf4;border-radius:20px;overflow:hidden">
+  <span style="display:block;height:100%;width:${pct}%;background:#1769aa"></span></div>`;
  }).join("");
 }
 function filtered(){
@@ -412,9 +400,9 @@ function renderTracking(){
  body.innerHTML=incidents.map((x,i)=>`
  <tr><td>${esc(x.id)}</td><td>${esc(loc(x))}</td><td>${esc(x.type)}</td>
  <td><span class="tag ${tagClass(x.level)}">${esc(x.level)}</span></td>
- <td>${esc(x.status)}</td><td>
- <select aria-label="ปรับสถานะ" onchange="changeStatus(${i},this.value)">
- ${["รับแจ้งใหม่","กำลังตรวจสอบ","ประสานหน่วยงาน","ดำเนินการแล้ว"].map(s=>`<option ${x.status===s?"selected":""}>${s}</option>`).join("")}
+ <td>${esc(x.status)}</td><td><select aria-label="ปรับสถานะ" onchange="changeStatus(${i},this.value)">
+ ${["รับแจ้งใหม่","กำลังตรวจสอบ","ประสานหน่วยงาน","ดำเนินการแล้ว"].map(s=>
+ `<option ${x.status===s?"selected":""}>${s}</option>`).join("")}
  </select></td></tr>`).join("");
  document.getElementById("trackingEmpty").style.display=incidents.length?"none":"block";
 }
@@ -425,9 +413,38 @@ function clearFilters(){
  ["keyword","filterTambon","filterType","filterStatus"].forEach(id=>document.getElementById(id).value="");
  renderSearch();
 }
+
+function getGPS(){
+ const status=document.getElementById("gpsStatus");
+ if(!navigator.geolocation){
+  status.textContent="เบราว์เซอร์นี้ไม่รองรับ GPS";return;
+ }
+ status.textContent="กำลังค้นหาตำแหน่ง...";
+ navigator.geolocation.getCurrentPosition(pos=>{
+  document.getElementById("lat").value=pos.coords.latitude.toFixed(7);
+  document.getElementById("lng").value=pos.coords.longitude.toFixed(7);
+  status.textContent="ได้รับพิกัดแล้ว (ความคลาดเคลื่อนประมาณ "+Math.round(pos.coords.accuracy)+" เมตร)";
+ },err=>{
+  const msgs={1:"กรุณาอนุญาตการเข้าถึงตำแหน่ง",2:"ไม่สามารถระบุตำแหน่งได้",3:"หมดเวลารอ GPS"};
+  status.textContent=msgs[err.code]||"เกิดข้อผิดพลาดในการระบุตำแหน่ง";
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+}
+function clearGPS(){
+ document.getElementById("lat").value="";
+ document.getElementById("lng").value="";
+ document.getElementById("gpsStatus").textContent="ยังไม่ได้ระบุตำแหน่ง";
+}
+
 document.getElementById("incidentForm").addEventListener("submit",e=>{
  e.preventDefault();
- let id="DA-"+Date.now().toString().slice(-8);
+ const lat=document.getElementById("lat").value;
+ const lng=document.getElementById("lng").value;
+ if((lat&&!lng)||(!lat&&lng)){alert("กรุณากรอกพิกัดให้ครบทั้งละติจูดและลองจิจูด");return;}
+ if(lat&&lng&&(!Number.isFinite(Number(lat))||!Number.isFinite(Number(lng))||
+ Number(lat)<-90||Number(lat)>90||Number(lng)<-180||Number(lng)>180)){
+  alert("พิกัด GPS ไม่ถูกต้อง");return;
+ }
+ const id="DA-"+Date.now().toString().slice(-8);
  incidents.unshift({
   id,
   reporter:document.getElementById("reporter").value.trim(),
@@ -439,24 +456,76 @@ document.getElementById("incidentForm").addEventListener("submit",e=>{
   households:document.getElementById("households").value,
   agency:document.getElementById("agency").value.trim(),
   detail:document.getElementById("detail").value.trim(),
+  lat:lat?Number(lat):null,
+  lng:lng?Number(lng):null,
   status:"รับแจ้งใหม่",
   date:new Date().toLocaleString("th-TH")
  });
- save();e.target.reset();alert("บันทึกข้อมูลตัวอย่างแล้ว เลขที่ "+id);
- page("dashboard",document.querySelector('.navbtn'));
+ save();e.target.reset();clearGPS();
+ alert("บันทึกเหตุการณ์แล้ว เลขที่ "+id);
+ page("dashboard",document.querySelector(".navbtn"));
 });
+
+function initMap(){
+ if(map)return;
+ if(typeof L==="undefined"){
+  document.getElementById("mapCount").textContent="โหลดแผนที่ไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต";
+  return;
+ }
+ // จุดกึ่งกลางแผนที่โดยประมาณของอำเภอปากท่อ ไม่ใช่พิกัดจุดเกิดเหตุ
+ map=L.map("map").setView([13.37,99.83],11);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  maxZoom:19,
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+ }).addTo(map);
+ markerLayer=L.layerGroup().addTo(map);
+ drawMarkers();
+}
+function drawMarkers(){
+ if(!map||!markerLayer)return;
+ markerLayer.clearLayers();
+ const located=incidents.filter(x=>
+  Number.isFinite(Number(x.lat))&&Number.isFinite(Number(x.lng))&&
+  x.lat!==null&&x.lng!==null&&x.lat!==""&&x.lng!==""
+ );
+ located.forEach(x=>{
+  const color=x.level==="เร่งด่วน"?"red":x.level==="เฝ้าระวัง"?"orange":"green";
+  const marker=L.circleMarker([Number(x.lat),Number(x.lng)],{
+   radius:9,color:color,fillColor:color,fillOpacity:.8,weight:2
+  });
+  marker.bindPopup(`
+   <b>${esc(x.id)}</b><br>
+   ${esc(x.type)} (${esc(x.level)})<br>
+   ${esc(loc(x))}<br>
+   สถานะ: ${esc(x.status)}<br>
+   <small>${esc(x.date)}</small>
+  `);
+  marker.addTo(markerLayer);
+ });
+ document.getElementById("mapCount").textContent=
+  "พบจุดเกิดเหตุที่มีพิกัด GPS "+located.length+" จุด จากทั้งหมด "+incidents.length+" รายการ";
+}
+function refreshMap(){
+ if(map){drawMarkers();map.invalidateSize();}
+ else{initMap();}
+}
+
 function exportCSV(){
  let rows=filtered();
- if(!rows.length){alert("ไม่มีข้อมูลสำหรับส่งออก");return}
- const headers=["Incident_ID","Date_Time","Reporter","Phone","Tambon","Village","Incident_Type","Severity","Details","Households","Responsible_Agency","Status"];
- const keys=["id","date","reporter","phone","tambon","village","type","level","detail","households","agency","status"];
+ if(!rows.length){alert("ไม่มีข้อมูลสำหรับส่งออก");return;}
+ const headers=["Incident_ID","Date_Time","Reporter","Phone","Tambon","Village",
+ "Incident_Type","Severity","Details","Households","Latitude","Longitude",
+ "Responsible_Agency","Status"];
+ const keys=["id","date","reporter","phone","tambon","village","type","level",
+ "detail","households","lat","lng","agency","status"];
  const csv="\uFEFF"+[headers,...rows.map(x=>keys.map(k=>x[k]??""))]
  .map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
  a.href=url;a.download="PAKTHO_DISASTER_REPORT.csv";
- a.click();URL.revokeObjectURL(url);
+ document.body.appendChild(a);a.click();a.remove();
+ URL.revokeObjectURL(url);
 }
 render();
 </script>
