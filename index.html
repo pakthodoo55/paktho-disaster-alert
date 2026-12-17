@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAKTHO DISASTER ALERT</title>
+<style>
+:root {
+  --navy:#102b52;
+  --blue:#1769aa;
+  --teal:#119b83;
+  --bg:#f3f6fa;
+  --text:#1b2c43;
+  --muted:#718096;
+  --line:#e3eaf2;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  background:linear-gradient(120deg,#102b52,#1769aa);
+  color:white;
+  padding:24px 5%;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.logo {
+  background:white;
+  color:#1769aa;
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  font-size:28px;
+}
+.brand h1 {margin:0;font-size:23px}
+.brand p {margin:5px 0;color:#d9e9f8;font-size:13px}
+.hero {
+  max-width:1200px;
+  margin:28px auto 15px;
+  padding:0 18px;
+}
+.hero h2 {margin:0;font-size:25px}
+.hero p {color:var(--muted)}
+.container {
+  max-width:1200px;
+  margin:auto;
+  padding:0 18px 30px;
+}
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:20px 0;
+}
+button {
+  border:0;
+  border-radius:9px;
+  padding:11px 16px;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:bold;
+}
+.navbtn {
+  background:white;
+  color:#38516e;
+  border:1px solid var(--line);
+}
+.navbtn.active {
+  background:var(--navy);
+  color:white;
+}
+.primary {background:var(--blue);color:white}
+.secondary {background:#e7eef6;color:#294866}
+.danger {background:#fff0ef;color:#b42318}
+.page {display:none}
+.page.active {display:block}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.card,.panel {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:15px;
+}
+.card small {color:var(--muted)}
+.card strong {
+  display:block;
+  font-size:30px;
+  margin:9px 0;
+}
+.panel h3 {margin-top:0}
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+th,td {
+  text-align:left;
+  padding:12px 9px;
+  border-bottom:1px solid var(--line);
+}
+th {background:#f7f9fc;color:#64748b}
+.tablewrap {overflow-x:auto}
+.tag {
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+}
+.normal {background:#e5f7ef;color:#08775d}
+.watch {background:#fff5d8;color:#946200}
+.urgent {background:#ffe9e7;color:#b42318}
+.done {background:#e5f7ef;color:#08775d}
+form {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:6px;
+}
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #d6e0eb;
+  border-radius:9px;
+  font-size:14px;
+  background:white;
+}
+textarea {
+  grid-column:1/-1;
+  min-height:100px;
+}
+.full {grid-column:1/-1}
+.mapbox {
+  background:linear-gradient(135deg,#e5f1e9,#dceaf6);
+  min-height:240px;
+  border:1px dashed #9bbab4;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:20px;
+}
+.mapbox .symbol {font-size:45px}
+.muted {color:var(--muted);font-size:13px}
+.steps {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+.step {
+  padding:15px;
+  border-radius:10px;
+  background:#f3f7fb;
+}
+.step b {display:block;margin-bottom:7px}
+footer {
+  background:var(--navy);
+  color:#d8e8f6;
+  padding:22px;
+  text-align:center;
+  font-size:12px;
+}
+@media(max-width:760px) {
+  .cards {grid-template-columns:repeat(2,1fr)}
+  .steps {grid-template-columns:repeat(2,1fr)}
+  form {grid-template-columns:1fr}
+  textarea,.full {grid-column:1}
+  .brand h1 {font-size:18px}
+  .hero h2 {font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">⚠️</div>
+    <div>
+      <h1>PAKTHO DISASTER ALERT</h1>
+      <p>ระบบแจ้งเตือนและบริหารจัดการภัยพิบัติ</p>
+      <p>อำเภอปากท่อ จังหวัดราชบุรี</p>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <h2>ศูนย์บัญชาการภัยพิบัติอำเภอปากท่อ</h2>
+  <p>รู้เร็ว แจ้งไว ประสานทัน ช่วยเหลือทั่วถึง</p>
+</div>
+
+<div class="container">
+
+<nav>
+  <button class="navbtn active" onclick="showPage('dashboard',this)">📊 ภาพรวม</button>
+  <button class="navbtn" onclick="showPage('report',this)">📝 รับแจ้งเหตุ</button>
+  <button class="navbtn" onclick="showPage('risk',this)">🗺️ พื้นที่เสี่ยง</button>
+  <button class="navbtn" onclick="showPage('alert',this)">🔔 แจ้งเตือนภัย</button>
+  <button class="navbtn" onclick="showPage('tracking',this)">📋 ติดตามการช่วยเหลือ</button>
+</nav>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+
+<div class="cards">
+  <div class="card">
+    <small>เหตุแจ้งทั้งหมด</small>
+    <strong id="total">0</strong>
+    <span class="muted">รายการ</span>
+  </div>
+  <div class="card">
+    <small>เหตุเร่งด่วน</small>
+    <strong id="urgent">0</strong>
+    <span class="muted">รายการ</span>
+  </div>
+  <div class="card">
+    <small>กำลังดำเนินการ</small>
+    <strong id="pending">0</strong>
+    <span class="muted">รายการ</span>
+  </div>
+  <div class="card">
+    <small>ดำเนินการแล้ว</small>
+    <strong id="closed">0</strong>
+    <span class="muted">รายการ</span>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>รายการแจ้งเหตุล่าสุด</h3>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>เลขที่</th>
+          <th>ประเภทเหตุ</th>
+          <th>พื้นที่</th>
+          <th>ระดับ</th>
+          <th>สถานะ</th>
+        </tr>
+      </thead>
+      <tbody id="dashboardRows"></tbody>
+    </table>
+  </div>
+  <p id="emptyDashboard" class="muted">ยังไม่มีรายการแจ้งเหตุ</p>
+</div>
+
+<div class="panel">
+  <h3>กระบวนการดำเนินงาน</h3>
+  <div class="steps">
+    <div class="step"><b>1. รับแจ้งเหตุ</b><span class="muted">กำนัน ผู้ใหญ่บ้าน อปท.</span></div>
+    <div class="step"><b>2. ตรวจสอบ</b><span class="muted">เจ้าหน้าที่อำเภอ</span></div>
+    <div class="step"><b>3. ประสานงาน</b><span class="muted">หน่วยงานที่เกี่ยวข้อง</span></div>
+    <div class="step"><b>4. ติดตามผล</b><span class="muted">บันทึกและปิดเหตุ</span></div>
+  </div>
+</div>
+</section>
+
+<!-- REPORT -->
+<section id="report" class="page">
+<div class="panel">
+  <h3>📝 แบบฟอร์มรับแจ้งเหตุภัยพิบัติ</h3>
+  <p class="muted">กรอกข้อมูลเหตุการณ์เพื่อบันทึกลงในระบบตัวอย่าง</p>
+
+  <form id="incidentForm">
+    <div>
+      <label>ชื่อผู้แจ้ง</label>
+      <input id="reporter" placeholder="ชื่อผู้แจ้งหรือหน่วยงาน">
+    </div>
+
+    <div>
+      <label>เบอร์ติดต่อ</label>
+      <input id="phone" placeholder="เบอร์ติดต่อกลับ">
+    </div>
+
+    <div>
+      <label>ตำบล / หมู่ที่ *</label>
+      <input id="place" required placeholder="เช่น หมู่ 2 ตำบลป่าไก่">
+    </div>
+
+    <div>
+      <label>ประเภทเหตุการณ์</label>
+      <select id="type">
+        <option>น้ำท่วม</option>
+        <option>ถนนชำรุด</option>
+        <option>ต้นไม้ล้ม</option>
+        <option>ดินสไลด์</option>
+        <option>อัคคีภัย</option>
+        <option>ภัยอื่น ๆ</option>
+      </select>
+    </div>
+
+    <div>
+      <label>ระดับความรุนแรงเบื้องต้น</label>
+      <select id="level">
+        <option>ปกติ</option>
+        <option>เฝ้าระวัง</option>
+        <option>เร่งด่วน</option>
+      </select>
+    </div>
+
+    <div>
+      <label>จำนวนครัวเรือนที่ได้รับผลกระทบ</label>
+      <input id="households" type="number" min="0" placeholder="จำนวน">
+    </div>
+
+    <textarea id="detail" placeholder="รายละเอียดเหตุการณ์และความช่วยเหลือที่ต้องการ"></textarea>
+
+    <button class="primary full" type="submit">บันทึกการแจ้งเหตุ</button>
+  </form>
+</div>
+</section>
+
+<!-- RISK -->
+<section id="risk" class="page">
+<div class="panel">
+  <h3>🗺️ แผนที่พื้นที่เสี่ยงภัยอำเภอปากท่อ</h3>
+  <div class="mapbox">
+    <div>
+      <div class="symbol">🗺️</div>
+      <h3>แผนที่พื้นที่เสี่ยงภัย</h3>
+      <p class="muted">เตรียมเชื่อมต่อ Google My Maps</p>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h3>ประเภทข้อมูลพื้นที่เสี่ยง</h3>
+  <p>🌊 จุดเสี่ยงน้ำท่วมและพื้นที่ลุ่ม</p>
+  <p>🚧 ถนนและสะพานชำรุด</p>
+  <p>🌳 จุดเสี่ยงต้นไม้ล้ม</p>
+  <p>⛰️ พื้นที่ดินสไลด์</p>
+  <p>🏠 จุดอพยพและจุดช่วยเหลือ</p>
+  <p class="muted">ต้องสำรวจและยืนยันพิกัดจริงก่อนนำข้อมูลมาเผยแพร่</p>
+</div>
+</section>
+
+<!-- ALERT -->
+<section id="alert" class="page">
+<div class="panel">
+  <h3>🔔 ระดับการแจ้งเตือนภัย</h3>
+  <p><span class="tag normal">ปกติ</span> บันทึกข้อมูลและติดตามสถานการณ์</p>
+  <p><span class="tag watch">เฝ้าระวัง</span> แจ้งผู้รับผิดชอบในพื้นที่ติดตามสถานการณ์</p>
+  <p><span class="tag urgent">เร่งด่วน</span> เร่งประสานหน่วยงานที่เกี่ยวข้อง</p>
+  <p class="muted">การแจ้งเตือนจริงต้องผ่านการตรวจสอบจากเจ้าหน้าที่และเป็นไปตามอำนาจหน้าที่ของหน่วยงาน</p>
+</div>
+</section>
+
+<!-- TRACKING -->
+<section id="tracking" class="page">
+<div class="panel">
+  <h3>📋 ติดตามสถานะการช่วยเหลือ</h3>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>เลขที่</th>
+          <th>พื้นที่</th>
+          <th>ประเภทเหตุ</th>
+          <th>สถานะ</th>
+          <th>ปรับสถานะ</th>
+        </tr>
+      </thead>
+      <tbody id="trackingRows"></tbody>
+    </table>
+  </div>
+  <p class="muted">การเปลี่ยนสถานะในหน้านี้เป็นการทดลองในเบราว์เซอร์</p>
+</div>
+</section>
+
+</div>
+
+<footer>
+  ที่ว่าการอำเภอปากท่อ จังหวัดราชบุรี<br>
+  PAKTHO DISASTER ALERT | นวัตกรรมเพื่อพัฒนาการบริการประชาชน GECC 2570
+</footer>
+
+<script>
+// ข้อมูลตัวอย่าง เก็บไว้ในเบราว์เซอร์เครื่องนี้
+let incidents = JSON.parse(localStorage.getItem("pakthoIncidents") || "[]");
+
+function saveData() {
+  localStorage.setItem("pakthoIncidents", JSON.stringify(incidents));
+}
+
+function showPage(id,button) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));
+  if(button) button.classList.add("active");
+  render();
+}
+
+function levelClass(level) {
+  if(level==="เร่งด่วน") return "urgent";
+  if(level==="เฝ้าระวัง") return "watch";
+  return "normal";
+}
+
+function render() {
+  document.getElementById("total").textContent=incidents.length;
+  document.getElementById("urgent").textContent=incidents.filter(x=>x.level==="เร่งด่วน").length;
+  document.getElementById("pending").textContent=incidents.filter(x=>x.status!=="ดำเนินการแล้ว").length;
+  document.getElementById("closed").textContent=incidents.filter(x=>x.status==="ดำเนินการแล้ว").length;
+
+  document.getElementById("dashboardRows").innerHTML=incidents.slice(0,10).map(x=>`
+    <tr>
+      <td>${escapeHTML(x.id)}</td>
+      <td>${escapeHTML(x.type)}</td>
+      <td>${escapeHTML(x.place)}</td>
+      <td><span class="tag ${levelClass(x.level)}">${escapeHTML(x.level)}</span></td>
+      <td>${escapeHTML(x.status)}</td>
+    </tr>`).join("");
+
+  document.getElementById("emptyDashboard").style.display=incidents.length?"none":"block";
+
+  document.getElementById("trackingRows").innerHTML=incidents.map((x,i)=>`
+    <tr>
+      <td>${escapeHTML(x.id)}</td>
+      <td>${escapeHTML(x.place)}</td>
+      <td>${escapeHTML(x.type)}</td>
+      <td>${escapeHTML(x.status)}</td>
+      <td>
+        <select onchange="changeStatus(${i},this.value)">
+          <option ${x.status==="รับแจ้งใหม่"?"selected":""}>รับแจ้งใหม่</option>
+          <option ${x.status==="กำลังตรวจสอบ"?"selected":""}>กำลังตรวจสอบ</option>
+          <option ${x.status==="ประสานหน่วยงาน"?"selected":""}>ประสานหน่วยงาน</option>
+          <option ${x.status==="ดำเนินการแล้ว"?"selected":""}>ดำเนินการแล้ว</option>
+        </select>
+      </td>
+    </tr>`).join("");
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function changeStatus(index,status) {
+  incidents[index].status=status;
+  saveData();
+  render();
+}
+
+document.getElementById("incidentForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+
+  const item={
+    id:"DA-"+Date.now().toString().slice(-7),
+    reporter:document.getElementById("reporter").value,
+    phone:document.getElementById("phone").value,
+    place:document.getElementById("place").value,
+    type:document.getElementById("type").value,
+    level:document.getElementById("level").value,
+    households:document.getElementById("households").value,
+    detail:document.getElementById("detail").value,
+    status:"รับแจ้งใหม่",
+    date:new Date().toLocaleString("th-TH")
+  };
+
+  incidents.unshift(item);
+  saveData();
+  this.reset();
+  alert("บันทึกข้อมูลตัวอย่างเรียบร้อยแล้ว");
+  showPage("dashboard",document.querySelector('[onclick*="dashboard"]'));
+});
+
+render();
+</script>
+</body>
+</html>
